@@ -41,7 +41,7 @@ Route::prefix('v1')->group(function () {
     Route::post('logout', [LoginController::class, 'logout'])->middleware('auth:sanctum');
     Route::get('user', [LoginController::class, 'user'])->middleware('auth:sanctum');
 
-    Route::prefix('token')->group(function () {
+    Route::prefix('tokens')->group(function () {
         Route::post('login', [LoginTokensController::class, 'login']);
     });
 });
