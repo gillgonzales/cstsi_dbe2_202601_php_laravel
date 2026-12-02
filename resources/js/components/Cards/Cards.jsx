@@ -5,15 +5,14 @@ import thumbImage from "../../assets/img/cards-thumbnail.jpg"
 import VideoCard from "../VideoCard/VideoCard";
 
 export const Cards = ({ item }) => {
-    const srcMedia = item?.media?.length ? item?.media[0]?.source : thumbImage;
-    // item.id==48 && console.log(item?.media)
+    const srcMedia = item?.medias?.length ? item?.medias[0]?.source : thumbImage;
     return (
         <CardContainer>
             <Link to={`/produto/${item.id}`}>
                 <CardMain>
                     <h3>{item.nome}</h3>
                     <CardImage>
-                        {item?.media?.length > 1 &&  item?.media[0].type === 'video'
+                        {item?.medias?.length > 1 &&  item?.medias[0].type === 'video'
                             ? <VideoCard url={srcMedia}/>
                             : <img src={srcMedia} />
                         }
