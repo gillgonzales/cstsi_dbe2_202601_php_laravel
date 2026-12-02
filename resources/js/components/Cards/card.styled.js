@@ -90,6 +90,7 @@ export const CardImage = styled.div`
   background-color: #e0f2fe;
   flex: 1;
   min-height: 0;
+  align-items: center;
 
   img {
     height: 83.33%;
