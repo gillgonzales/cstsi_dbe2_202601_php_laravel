@@ -12,7 +12,7 @@ export const Cards = ({ item }) => {
                 <CardMain>
                     <h3>{item.nome}</h3>
                     <CardImage>
-                        {item?.medias?.length > 1 &&  item?.medias[0].type === 'video'
+                        {item?.medias?.length > 0 &&  item?.medias[0].type === 'video'
                             ? <VideoCard url={srcMedia}/>
                             : <img src={srcMedia} />
                         }
