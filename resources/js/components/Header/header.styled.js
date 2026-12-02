@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const HeaderStyled = styled.header`
   padding-bottom: 2.5rem;
-  background-color: #4ade80;
+  background-color: var(--primary-color);
   height: fit-content;
 `;
 
