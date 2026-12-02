@@ -49,14 +49,19 @@ export const CardMain = styled.div`
     text-shadow: #f3f4f6;
   }
 
-  p {
-    font-size: 3vw;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    text-wrap: wrap;
+    p {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0 0.5rem;
+    font-size: 0.95rem;
+    line-height: 1.3;
     text-align: center;
     color: #0c0c0c;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   @media (min-width: 640px) {
@@ -83,6 +88,8 @@ export const CardImage = styled.div`
   align-items: center;
   justify-content: center;
   background-color: #e0f2fe;
+  flex: 1;
+  min-height: 0;
 
   img {
     height: 83.33%;
