@@ -17,7 +17,7 @@ class ProdutoResource extends JsonResource
     {
         return [
             ...parent::toArray($request),
-            'media' => $this->whenLoaded(
+            'medias' => $this->whenLoaded(
                 'medias',
                 fn() => $this->medias->map(
                     function($media){
