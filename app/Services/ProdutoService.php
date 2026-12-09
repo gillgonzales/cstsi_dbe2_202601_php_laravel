@@ -16,14 +16,18 @@ class ProdutoService
         protected RepositoryInterface $repository
     ){}
 
-    private function handleUploadImage(UploadedFile $produtoImage): string | null
+    private function handleUploadImage(UploadedFile $produtoImage): array | null
     {
         $hashedImageName = $produtoImage->hashName();
-        if (!$produtoImage->store($this->storagePath, 'public'))
+       if (!Storage::putFile($this->storagePath, $produtoImage))
             throw new Exception("Erro ao salvar imagem do produto!!");
-        if(!Storage::disk('public')->exists($this->storagePath.$hashedImageName))
-            return null;
-        return $hashedImageName;
+
+        $public_id = $this->storagePath."/$hashedImageName";
+        $url = Storage::url($public_id);
+
+        if(!$url) throw new Exception("Erro ao salvar imagem $public_id em Cloudnary!!");
+
+        return compact('url','public_id');
     }
 
     public function create( array $produtoData ): Produto {
