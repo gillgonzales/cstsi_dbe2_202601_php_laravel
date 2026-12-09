@@ -24,7 +24,7 @@ class ProdutoResource extends JsonResource
                         $media->source = (str_contains($media->source,'http'))
                                 ? (
                                     (str_contains($media->source, 's3'))
-                                        ? asset(Storage::temporaryUrl($media->public_id, now()->addMinutes(10)))
+                                        ? asset(Storage::disk('s3')->temporaryUrl($media->public_id, now()->addMinutes(10)))
                                         : $media->source
                                     )
                                 : asset(Storage::url($media->source));
