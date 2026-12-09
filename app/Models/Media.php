@@ -13,7 +13,8 @@ class Media extends Model
     protected $table = 'medias';
     protected $fillable = [
         'type',
-        'source'
+        'source',
+        'public_id'
     ];
 
     public function mediable():MorphTo
