@@ -13,6 +13,6 @@ class ProdutoRelationsScope implements Scope
      */
     public function apply(Builder $builder, Model $model): void
     {
-        $builder->with('medias','fornecedor');
+        $builder->with('medias','fornecedor')->orderBy('desc');
     }
 }
