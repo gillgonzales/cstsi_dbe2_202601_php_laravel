@@ -10,7 +10,7 @@ use App\Interfaces\RepositoryInterface;
 
 class ProdutoService
 {
-    private $storagePath = 'produtos/';
+    private $storagePath = 'produtos';
 
     public function __construct(
         protected RepositoryInterface $repository
