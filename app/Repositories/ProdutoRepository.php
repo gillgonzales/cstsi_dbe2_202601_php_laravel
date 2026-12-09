@@ -24,19 +24,32 @@ class ProdutoRepository implements RepositoryInterface
     public function create(array $data): Produto
     {
         try {
-            DB::beginTransaction();
-            if (!$data['imagem'])
+            if (!isset($data['imagem']) && !isset($data['video']))
                 return Produto::create($data);
 
-            $novoProduto = Produto::create($data);
-            $novoProduto->medias()->create([
-                'source' => $data['imagem']
-            ]);
-            return $novoProduto->load('medias');
+            $novoProduto = Produto::make($data);
+
+            DB::beginTransaction();
+            $novoProduto->save();
+            if (isset($data['imagem'])) {
+                $novoProduto->medias()->create([
+                    'source' => $data['imagem']['url'],
+                    'public_id'=> $data['imagem']['public_id']
+                ]);
+            }
+
+            if (isset($data['video'])) {
+                $novoProduto->medias()->create([
+                    'source' => $data['video']
+                ]);
+            }
+            $novoProduto->load('medias');
+            $novoProduto->refresh();
+            return $novoProduto;
         } catch (Exception $error) {
             DB::rollBack();
             throw $error;
-        } finally {
+        }finally{
             DB::commit();
         }
     }
