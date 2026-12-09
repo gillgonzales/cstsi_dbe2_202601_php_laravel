@@ -27,7 +27,7 @@ class ProdutoResource extends JsonResource
                                         ? asset(Storage::temporaryUrl($media->public_id, now()->addMinutes(10)))
                                         : $media->source
                                     )
-                                : asset(Storage::url('produtos/' . $media->source));
+                                : asset(Storage::url($media->source));
                         return $media;
                     }
                 )
