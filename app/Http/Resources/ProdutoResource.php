@@ -22,7 +22,11 @@ class ProdutoResource extends JsonResource
                 fn() => $this->medias->map(
                     function($media){
                         $media->source = (str_contains($media->source,'http'))
-                                ? $media->source
+                                ? (
+                                    (str_contains($media->source, 's3'))
+                                        ? asset(Storage::temporaryUrl($media->public_id, now()->addMinutes(10)))
+                                        : $media->source
+                                    )
                                 : asset(Storage::url('produtos/' . $media->source));
                         return $media;
                     }
